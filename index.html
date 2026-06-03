@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ош-Автовокзал | Онлайн бронддоо</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="//code.jivo.ru/widget/Kk9WDVcf4F" async></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-icons">
+            <div class="float-item" style="top: 10%; left: 10%; animation-delay: 0s;">&#x1F68C;</div>
+            <div class="float-item" style="top: 20%; right: 15%; animation-delay: 2s;">&#x1F3D4;</div>
+            <div class="float-item" style="top: 60%; left: 5%; animation-delay: 4s;">&#x1F304;</div>
+            <div class="float-item" style="top: 40%; right: 10%; animation-delay: 1s;">&#x1F3AB;</div>
+            <div class="float-item" style="bottom: 20%; left: 20%; animation-delay: 3s;">&#x1F68F;</div>
+            <div class="float-item" style="bottom: 30%; right: 20%; animation-delay: 5s;">&#x1F6E3;</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo" onclick="showSection('home'); closeMobileMenu(); return false;">
+                <div class="logo-icon">&#x1F68C;</div>
+                <span data-lang="siteTitle">Ош Автовокзалы</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="nav-desktop">
+                <a href="#" class="active" onclick="showSection('home'); return false;" id="nav-home" data-lang="navSearch">Рейстерди издөө</a>
+                <a href="#" onclick="showSection('tickets'); return false;" id="nav-tickets" data-lang="navTickets">Менин билеттерим</a>
+                <a href="#" onclick="showSection('about'); return false;" id="nav-about" data-lang="navAbout">Биз жөнүндө</a>
+                <button onclick="openHelpModal()" data-lang="navHelp">Жардам</button>
+
+                <div class="nav-controls">
+                    <button class="lang-toggle" onclick="toggleLanguage()">KG / RU</button>
+                    <button class="admin-btn" onclick="openAdminModal()" title="Админ">&#x1F464; Админ</button>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Тема">&#x1F313;</button>
+                </div>
+            </div>
+
+            <!-- Burger Button -->
+            <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Navigation -->
+    <div class="nav-mobile" id="navMobile">
+        <a href="#" class="active" onclick="showSection('home'); closeMobileMenu(); return false;" id="nav-mobile-home" data-lang="navSearch">
+            <span>&#x1F50D;</span> Рейстерди издөө
+        </a>
+        <a href="#" onclick="showSection('tickets'); closeMobileMenu(); return false;" id="nav-mobile-tickets" data-lang="navTickets">
+            <span>&#x1F3AB;</span> Менин билеттерим
+        </a>
+        <a href="#" onclick="showSection('about'); closeMobileMenu(); return false;" id="nav-mobile-about" data-lang="navAbout">
+            <span>&#x2139;&#xFE0F;</span> Биз жөнүндө
+        </a>
+        <button onclick="openHelpModal(); closeMobileMenu();" data-lang="navHelp">
+            <span>&#x2753;</span> Жардам
+        </button>
+        <a href="#" onclick="openAdminModal(); closeMobileMenu(); return false;">
+            <span>&#x1F464;</span> Админ
+        </a>
+
+        <div class="nav-mobile-controls">
+            <button class="lang-toggle" onclick="toggleLanguage()" style="flex: 1;">KG / RU</button>
+            <button class="theme-toggle" onclick="toggleTheme()" style="flex: 1; border-radius: 50px;">&#x1F313; Тема</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Home Section -->
+            <div id="home-section">
+                <div class="hero">
+                    <h1 data-lang="heroTitle">Ош шаарынын автовокзалы</h1>
+                    <p data-lang="heroSubtitle">Кыргызстан боюнча жана анын чегинен тышкары саякаттоодо ишенимдүү өнөктөшүңүз. Заманбап автобустар, ыңгайлуу орундар, кооптуу саякат.</p>
+                    <div class="osh-badge">
+                        <span>&#x1F4CD;</span>
+                        <span data-lang="oshBadge">Кыргызстандын түштүк борбору</span>
+                    </div>
+                </div>
+
+                <div class="search-card">
+                    <form class="search-form" onsubmit="searchRoutes(event)">
+                        <div class="form-group">
+                            <label data-lang="labelFrom">Кайдан</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">&#x1F4CD;</span>
+                                <input type="text" id="fromCity" list="fromCitiesList" required placeholder="Шаарды тандаңыз же жазыңыз" onchange="updateDestinations()">
+                                <datalist id="fromCitiesList">
+                                    <option value="Ош">
+                                    <option value="Жалал-Абад">
+                                    <option value="Бишкек">
+                                    <option value="Баткен">
+                                    <option value="Ташкент">
+                                    <option value="Алматы">
+                                </datalist>
+                            </div>
+                        </div>
+                        <div class="form-group swap-group">
+                            <label data-lang="labelTo">Кайда</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">&#x1F4CD;</span>
+                                <input type="text" id="toCity" list="toCitiesList" required placeholder="Багытты тандаңыз же жазыңыз">
+                                <datalist id="toCitiesList">
+                                    <option value="Ош">
+                                    <option value="Жалал-Абад">
+                                    <option value="Бишкек">
+                                    <option value="Баткен">
+                                    <option value="Ташкент">
+                                    <option value="Алматы">
+                                </datalist>
+                                <button type="button" class="swap-btn" onclick="swapCities()" title="Алмаштыруу">&#x21C4;</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang="labelDate">Саякат күнү</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">&#x1F4C5;</span>
+                                <input type="date" id="travelDate" required onchange="updateTimeOptions()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang="labelTime">Убакыт (саат)</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">&#x23F0;</span>
+                                <select id="travelTime" required>
+                                    <option value="" data-lang="selectTime">Убакытты тандаңыз</option>
+                                    <option value="06:00">06:00</option>
+                                    <option value="07:00">07:00</option>
+                                    <option value="07:30">07:30</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="21:00">21:00</option>
+                                    <option value="22:00">22:00</option>
+                                    <option value="23:00">23:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-lang="btnSearch">
+                            &#x1F50D; Издөө
+                        </button>
+                    </form>
+                </div>
+
+                <h2 class="section-title" id="results-title" style="display: none;" data-lang="resultsTitle">
+                    &#x1F68C; Алынган рейстер
+                </h2>
+                <div class="routes-grid" id="routes-container"></div>
+            </div>
+
+            <!-- About Section -->
+            <div class="about-section" id="about-section">
+                <div class="about-card">
+                    <div class="about-header">
+                        <h2 data-lang="aboutTitle">Ош автовокзалы жөнүндө</h2>
+                        <p data-lang="aboutSubtitle">1965-жылдан бери Кыргызстандын түштүгүнүн негизги транспорттук борбору</p>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-item">
+                            <div class="about-icon">&#x1F3E2;</div>
+                            <h3 data-lang="aboutItem1Title">Заманбап терминал</h3>
+                            <p data-lang="aboutItem1Text">Автовокзалдын жаңы имараты 2020-жылы ачылды. Кондиционер системасы, Wi-Fi, буюмдарды сактоо камералары жана ыңгайлуу күтүү залдары менен жабдылган.</p>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">&#x1F68C;</div>
+                            <h3 data-lang="aboutItem2Title">Күнүнө 50+ рейс</h3>
+                            <p data-lang="aboutItem2Text">Ошту Кыргызстандын, Өзбекстандын, Казакстандын жана Россиянын шаарлары менен байланыштырабыз. Эл аралык рейстер жайгашкан жерде бажы расмилештирилген.</p>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">&#x1F6E1;</div>
+                            <h3 data-lang="aboutItem3Title">Коопсуздук баарынан жогору</h3>
+                            <p data-lang="aboutItem3Text">Бардык автобустар күн сайын техникалык текшерүүдөн өтөт. 10 жылдан ашык тажрыйбасы бар айдоочулар. Ар бир жүрүшүнүн камсыздандыруу баасына киргизилген.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-story">
+                        <h3>&#x1F4D6; <span data-lang="aboutStoryTitle">Тарых жана миссия</span></h3>
+                        <p data-lang="aboutStoryText1">Ош автовокзалы — бул жөн гана транспорттук инфраструктура эмес, бул Улуу Жибек Жолунун байыркы соода жолдору кайышкан Кыргызстандын түштүк аймагынын дарбазасы.</p>
+                        <p data-lang="aboutStoryText2">Биздин миссиябыз — аймак тургундары жана коноктору үчүн жеткиликтүү жана сапаттуу транспорттук байланышты камсыз кылуу. Биз жылына 2 миллиондон ашык жүрүшүн ташыйбыз, үй-бүлөлөрдү, досторду ишкерлерди байланыштырабыз.</p>
+                        <p>
+                            <strong data-lang="labelAddress">Дарек:</strong> <span data-lang="addressValue">Ош ш., Масалиев проспекти, 1</span><br>
+                            <strong data-lang="labelPhone">Телефон:</strong> +996 703292926<br>
+                            <strong data-lang="labelHours">Иш режими:</strong> <span data-lang="hoursValue">түндүк-боюнча</span><br>
+                            <strong>Email:</strong> info@oshavtovokzal.kg
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tickets Section -->
+            <div class="tickets-section" id="tickets-section">
+                <h2 class="section-title" data-lang="myTicketsTitle">&#x1F3AB; Менин билеттерим</h2>
+                <div id="tickets-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-lang="footerContacts">Байланыштар</h4>
+                <p>
+                    &#x1F4CD; <span data-lang="addressValue">Ош ш., Масалиев проспекти, 1</span><br>
+                    &#x1F4DE; +996 703292926<br>
+                    &#x1F4E7; info@oshavtovokzal.kg<br>
+                    &#x1F550; <span data-lang="hoursValue">түндүк-боюнча</span>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-lang="footerRoutes">Багыттар</h4>
+                <p>
+                    <a href="#" onclick="selectDestination('Бишкек', 'Ош'); return false;">Ош &rarr; Бишкек</a>
+                    <a href="#" onclick="selectDestination('Жалал-Абад', 'Ош'); return false;">Ош &rarr; Жалал-Абад</a>
+                    <a href="#" onclick="selectDestination('Баткен', 'Ош'); return false;">Ош &rarr; Баткен</a>
+                    <a href="#" onclick="selectDestination('Ташкент', 'Ош'); return false;">Ош &rarr; Ташкент</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-lang="footerServices">Кызматтар</h4>
+                <p>
+                    <a href="#" onclick="openHelpModal(); return false;" data-lang="navHelp">Маалыматтык кызмат</a>
+                    <a href="#" onclick="showToast('Кызмат жакын арада иштейт', 'info'); return false;" data-lang="footerLuggage">Буюмдарды сактоо камерасы</a>
+                    <a href="#" onclick="showToast('Кызмат жакын арада иштейт', 'info'); return false;" data-lang="footerParking">Унаа токтотуучу жай</a>
+                    <a href="#" onclick="showToast('Кызмат жакын арада иштейт', 'info'); return false;" data-lang="footerCafe">Кафе жана дүкөндөр</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-lang="footerInfo">Маалымат</h4>
+                <p>
+                    <a href="#" onclick="showSection('about'); return false;" data-lang="navAbout">Биз жөнүндө</a>
+                    <a href="#" onclick="showToast('Маалымат жакын арада жеткиликтүү болот', 'info'); return false;" data-lang="footerRules">Ташуу эрежелери</a>
+                    <a href="#" onclick="showToast('Маалымат жакын арада жеткиликтүү болот', 'info'); return false;" data-lang="footerRefund">Билетти кайтаруу</a>
+                    <a href="#" onclick="showToast('Маалымат жакын арада жеткиликтүү болот', 'info'); return false;" data-lang="footerPrivacy">Купуялык саясаты</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-lang="copyright">&copy; 2026 Ош автовокзалы. Бардык укуктар корголгон.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook" onclick="return false;">&#x1F4D8;</a>
+                <a href="#" title="Instagram" onclick="return false;">&#x1F4F7;</a>
+                <a href="#" title="WhatsApp" onclick="return false;">&#x1F4AC;</a>
+                <a href="#" title="Telegram" onclick="return false;">&#x2708;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal-overlay" id="seatModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" data-lang="seatSelectionTitle">Автобуста орун тандоо</h2>
+                    <p class="route-subtitle" id="modal-route-info">Ош &rarr; Бишкек</p>
+                </div>
+                <button class="close-btn" onclick="closeModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <div class="bus-container">
+                    <div class="driver-cabin">
+                        <div class="driver-label" data-lang="driverLabel">АЙДООЧУ</div>
+                    </div>
+                    <div class="seats-wrapper">
+                        <div class="seats-grid" id="seats-container"></div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-box available"></div>
+                        <span data-lang="legendAvailable">Бош</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box selected"></div>
+                        <span data-lang="legendSelected">Тандалды</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box occupied"></div>
+                        <span data-lang="legendOccupied">Ээленген</span>
+                    </div>
+                </div>
+
+                <div class="booking-summary" id="booking-summary" style="display: none;">
+                    <div class="summary-row">
+                        <span data-lang="summaryRoute">Багыт:</span>
+                        <span id="summary-route">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-lang="summarySeat">Тандалган орун:</span>
+                        <span id="summary-seat">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-lang="summaryPrice">Баасы:</span>
+                        <span id="summary-price">-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()" data-lang="btnCancel">Болдурбоо</button>
+                <button class="btn btn-primary" onclick="bookSeat()" id="book-btn" disabled data-lang="btnBook">
+                    Орун брондоо
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" data-lang="helpTitle">Маалыматтык кызмат</h2>
+                    <p class="route-subtitle" data-lang="helpSubtitle">Суроо бериңиз же көйгөйдү сүрөттөп бериңиз</p>
+                </div>
+                <button class="close-btn" onclick="closeHelpModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <form class="help-form" onsubmit="submitHelpForm(event)">
+                    <div class="form-row">
+                        <label for="helpName" data-lang="labelName">Сиздин атыңыз</label>
+                        <input type="text" id="helpName" required placeholder="Аты Жөнү">
+                    </div>
+                    <div class="form-row">
+                        <label for="helpPhone" data-lang="labelPhone">Телефон номери</label>
+                        <input type="tel" id="helpPhone" required placeholder="+996 555 123 456" pattern="[\+]?[0-9\s\-\(\)]+">
+                    </div>
+                    <div class="form-row">
+                        <label for="helpEmail" data-lang="labelEmail">Email (кошумча)</label>
+                        <input type="email" id="helpEmail" placeholder="email@example.com">
+                    </div>
+                    <div class="form-row">
+                        <label for="helpMessage" data-lang="labelProblem">Көйгөйдүн сүрөттөмөсү</label>
+                        <textarea id="helpMessage" required placeholder="Сурооңузду же көйгөйүңүздү толук сүрөттөп бериңиз..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;" data-lang="btnSend">
+                        Кайрылуу жөнөтүү
+                    </button>
+                    <a href="tel:+996703292926" class="btn btn-call" style="width: 100%; text-decoration: none; text-align: center;">
+                        &#x1F4DE; <span data-lang="btnCall">Чалуу</span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" data-lang="adminTitle">&#x1F464; Админ панели</h2>
+                    <p class="route-subtitle" data-lang="adminSubtitle">системасына кирүү</p>
+                </div>
+                <button class="close-btn" onclick="closeAdminModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <form class="help-form" onsubmit="loginAdmin(event)" id="adminLoginForm">
+                    <div class="form-row">
+                        <label for="adminLogin" data-lang="adminLoginLabel">Логин</label>
+                        <input type="text" id="adminLogin" required placeholder="admin" autocomplete="username">
+                    </div>
+                    <div class="form-row">
+                        <label for="adminPass" data-lang="adminPasswordLabel">Пароль</label>
+                        <input type="password" id="adminPass" required placeholder="****" autocomplete="current-password">
+                    </div>
+                    <div id="adminLoginError" style="display:none; background: rgba(225,29,72,0.1); border: 1px solid rgba(225,29,72,0.3); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.5rem;">
+                        <p id="adminLoginErrorMsg" style="color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.6rem;"></p>
+                        <button type="button" class="btn" id="changePasswordBtn" onclick="openChangePasswordForm()"
+                            style="width:100%; background: transparent; border: 2px solid var(--primary); color: var(--primary); font-weight: 600; padding: 0.5rem;">
+                            🔑 <span data-lang="btnChangePassword">Пароль өзгөртүү</span>
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-lang="adminEnterBtn">
+                        Кирүү
+                    </button>
+                </form>
+
+                <!-- Change Password Form (hidden by default) -->
+                <div id="changePasswordForm" style="display:none;">
+                    <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+                    <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text);">
+                        🔑 <span data-lang="changePasswordTitle">Пароль өзгөртүү</span>
+                    </h3>
+                    <div class="form-row">
+                        <label data-lang="currentPasswordLabel">Учурдагы пароль</label>
+                        <input type="password" id="currentPassword" placeholder="****">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="newPasswordLabel">Жаңы пароль</label>
+                        <input type="password" id="newPassword" placeholder="Жаңы пароль">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="confirmPasswordLabel">Жаңы паролду тастыктаңыз</label>
+                        <input type="password" id="confirmPassword" placeholder="Жаңы пароль кайрадан">
+                    </div>
+                    <div id="changePasswordError" style="display:none; color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;"></div>
+                    <div style="display:flex; gap: 0.5rem;">
+                        <button type="button" class="btn" onclick="closeChangePasswordForm()"
+                            style="flex:1; background: var(--border); color: var(--text);" data-lang="btnCancel">Болдурбоо</button>
+                        <button type="button" class="btn btn-primary" onclick="changeAdminPassword()" style="flex:1;" data-lang="btnSavePassword">Сактоо</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal-overlay" id="adminPanelModal">
+        <div class="modal" style="max-width: 1000px;">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">&#x1F68C; Админ панель</h2>
+                    <p class="route-subtitle" data-lang="adminPanelSubtitle">Автовокзал башкаруу системасы</p>
+                </div>
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <span id="adminSessionTimer" style="font-size:0.8rem; color:var(--text-light); padding:0.3rem 0.6rem; background:var(--bg); border-radius:8px;">15:00</span>
+                    <button class="close-btn" onclick="closeAdminPanel()">&#x2715;</button>
+                </div>
+            </div>
+            <div class="modal-body admin-panel-body">
+                <div class="admin-nav" id="adminNav">
+                    <button class="active" onclick="adminTab('dashboard')" data-lang="adminTabDashboard">Башкы бет</button>
+                    <button onclick="adminTab('routes')" data-lang="adminTabRoutes">Рейстер</button>
+                    <button onclick="adminTab('bookings')" data-lang="adminTabBookings">Брондоолор</button>
+                    <button onclick="adminTab('add')" data-lang="adminTabAdd">+ Рейс кошуу</button>
+                    <button onclick="adminTab('logs')" data-lang="adminTabLogs">📝 Логдар</button>
+                    <button onclick="adminLogout()" style="margin-left:auto; background:rgba(225,29,72,0.1); color:var(--primary);" data-lang="adminLogout">Чыгуу</button>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div class="admin-tab active" id="admin-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-routes">0</div>
+                            <div class="stat-label" data-lang="statTotalRoutes">Бардык рейстер</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-bookings">0</div>
+                            <div class="stat-label" data-lang="statTotalBookings">Брондоолор</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-revenue">0</div>
+                            <div class="stat-label" data-lang="statTotalRevenue">Киреше (сом)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-today-routes">0</div>
+                            <div class="stat-label" data-lang="statTodayRoutes">Бүгүнкү рейстер</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-active-routes">0</div>
+                            <div class="stat-label" data-lang="statActiveRoutes">Активдүү рейстер</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-occupancy">0%</div>
+                            <div class="stat-label" data-lang="statOccupancy">Бош орундар %</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:2rem; padding:1.5rem; background:var(--bg); border-radius:16px; border:1px solid var(--border);">
+                        <h3 style="margin-bottom:1rem; font-weight:700;" data-lang="quickActions">Тез аракеттер</h3>
+                        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="adminTab('add')" data-lang="btnAddRoute">+ Жаңы рейс кошуу</button>
+                            <button class="btn btn-secondary" onclick="exportBookingsToCSV()" data-lang="btnExportCSV">📊 CSV экспорт</button>
+                            <button class="btn btn-danger" onclick="clearAllBookings()" data-lang="btnClearBookings">🗑 Бардык брондоолорду тазалоо</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Routes Tab -->
+                <div class="admin-tab" id="admin-routes">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+                        <h3 data-lang="adminRoutesTitle">Бардык рейстер</h3>
+                        <div style="display:flex; gap:0.5rem; align-items:center;">
+                            <input type="text" id="routeSearch" placeholder="Рейс издөө..." onkeyup="filterAdminRoutes()" style="padding:0.5rem 1rem; border-radius:12px; border:2px solid var(--border); width:200px;">
+                            <select id="routeFilter" onchange="filterAdminRoutes()" style="padding:0.5rem; border-radius:12px; border:2px solid var(--border);">
+                                <option value="all">Бардыгы</option>
+                                <option value="Ежедневно">Күн сайын</option>
+                                <option value="Ночной">Түнкү</option>
+                                <option value="Международный">Эл аралык</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th data-lang="thRoute">Багыт</th>
+                                    <th data-lang="thTime">Убакыт</th>
+                                    <th data-lang="thPrice">Баа</th>
+                                    <th data-lang="thOccupancy">Толуктук</th>
+                                    <th data-lang="thActions">Аракеттер</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-routes-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div class="admin-tab" id="admin-bookings">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+                        <h3 data-lang="adminBookingsTitle">Бардык брондоолор</h3>
+                        <div style="display:flex; gap:0.5rem; align-items:center;">
+                            <input type="date" id="bookingDateFilter" onchange="filterAdminBookings()" style="padding:0.5rem; border-radius:12px; border:2px solid var(--border);">
+                            <select id="bookingStatusFilter" onchange="filterAdminBookings()" style="padding:0.5rem; border-radius:12px; border:2px solid var(--border);">
+                                <option value="all">Бардык статустар</option>
+                                <option value="confirmed">Тастыкталды</option>
+                                <option value="cancelled">Жокко чыгарылды</option>
+                                <option value="completed">Аяктады</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th data-lang="thTicket">Билет №</th>
+                                    <th data-lang="thRoute">Багыт</th>
+                                    <th data-lang="thSeat">Орун</th>
+                                    <th data-lang="thDate">Дата</th>
+                                    <th data-lang="thPrice">Баа</th>
+                                    <th data-lang="thStatus">Статус</th>
+                                    <th data-lang="thActions">Аракеттер</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Route Tab -->
+                <div class="admin-tab" id="admin-add">
+                    <h3 data-lang="adminAddTitle">Жаңы рейс кошуу</h3>
+                    <form class="help-form" onsubmit="addNewRoute(event)">
+                        <div class="form-row">
+                            <label data-lang="labelFrom">Кайдан</label>
+                            <input type="text" id="newFrom" required placeholder="Мисалы: Ош" list="fromCitiesList">
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelTo">Кайда</label>
+                            <input type="text" id="newTo" required placeholder="Мисалы: Бишкек" list="toCitiesList">
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelTime">Чыгуу убактысы</label>
+                            <input type="time" id="newTime" required>
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="thPrice">Баа (сом)</label>
+                            <input type="number" id="newPrice" required min="1" placeholder="1200">
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelDuration">Узактыгы</label>
+                            <input type="text" id="newDuration" placeholder="Мисалы: 12ч">
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelDistance">Аралык</label>
+                            <input type="text" id="newDistance" placeholder="Мисалы: 680 км">
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelFrequency">Жыштыгы</label>
+                            <select id="newFrequency">
+                                <option value="Ежедневно" data-lang="freqDaily">Күн сайын</option>
+                                <option value="Ночной" data-lang="freqNight">Түнкү</option>
+                                <option value="Международный" data-lang="freqIntl">Эл аралык</option>
+                                <option value="Каждые 2 часа" data-lang="freq2Hours">Ар бир 2 саат</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelBusType">Автобус түрү</label>
+                            <select id="newBusType">
+                                <option value="standard">Стандарт</option>
+                                <option value="comfort">Комфорт</option>
+                                <option value="lux">Люкс</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label data-lang="labelSeatsCount">Орундар саны</label>
+                            <input type="number" id="newSeatsCount" value="19" min="10" max="55" placeholder="19">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-lang="btnAddRoute">Рейс кошуу</button>
+                    </form>
+                </div>
+
+                <!-- Logs Tab -->
+                <div class="admin-tab" id="admin-logs">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <h3 data-lang="adminLogsTitle">Системалык логдар</h3>
+                        <button class="btn btn-secondary" onclick="clearLogs()" data-lang="btnClearLogs">Логдарды тазалоо</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Убакыт</th>
+                                    <th>Түрү</th>
+                                    <th>Колдонуучу</th>
+                                    <th>Аракет</th>
+                                    <th>Деталдар</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-logs-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Route Modal -->
+    <div class="modal-overlay" id="editRouteModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" data-lang="editRouteTitle">Рейс өзгөртүү</h2>
+                </div>
+                <button class="close-btn" onclick="closeEditRouteModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <form class="help-form" onsubmit="saveEditRoute(event)">
+                    <input type="hidden" id="editRouteId">
+                    <input type="hidden" id="editRouteFrom">
+                    <div class="form-row">
+                        <label data-lang="labelFrom">Кайдан</label>
+                        <input type="text" id="editFrom" required readonly style="background:var(--bg); opacity:0.7;">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="labelTo">Кайда</label>
+                        <input type="text" id="editTo" required>
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="labelTime">Чыгуу убактысы</label>
+                        <input type="time" id="editTime" required>
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="thPrice">Баа (сом)</label>
+                        <input type="number" id="editPrice" required min="1">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="labelDuration">Узактыгы</label>
+                        <input type="text" id="editDuration">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="labelDistance">Аралык</label>
+                        <input type="text" id="editDistance">
+                    </div>
+                    <div class="form-row">
+                        <label data-lang="labelFrequency">Жыштыгы</label>
+                        <select id="editFrequency">
+                            <option value="Ежедневно" data-lang="freqDaily">Күн сайын</option>
+                            <option value="Ночной" data-lang="freqNight">Түнкү</option>
+                            <option value="Международный" data-lang="freqIntl">Эл аралык</option>
+                            <option value="Каждые 2 часа" data-lang="freq2Hours">Ар бир 2 саат</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap: 0.5rem;">
+                        <button type="button" class="btn" onclick="closeEditRouteModal()" style="flex:1; background: var(--border); color: var(--text);" data-lang="btnCancel">Болдурбоо</button>
+                        <button type="submit" class="btn btn-primary" style="flex:1;" data-lang="btnSave">Сактоо</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
